@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Avionics.App/Avionics.App.csproj" />
+  <Project Path="Avionics.Core/Avionics.Core.csproj" />
+  <Project Path="Avionics.Tests/Avionics.Tests.csproj" />
+</Solution>
