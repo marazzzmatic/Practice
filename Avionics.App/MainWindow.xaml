@@ -1,0 +1,44 @@
+﻿<Window x:Class="Avionics.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Мониторинг телеметрии" Height="500" Width="650"
+        WindowStartupLocation="CenterScreen">
+    
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <Button x:Name="BtnStart" Grid.Row="0" Content="Запустить мониторинг" 
+                Height="45" FontSize="16" FontWeight="Bold" 
+                Click="BtnStart_Click" Margin="0,0,0,20"/>
+        
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,5">
+            <TextBlock Text="Высота (м): " Width="120" FontSize="14" VerticalAlignment="Center"/>
+            <ProgressBar x:Name="PbAltitude" Width="350" Height="25" Maximum="12000"/>
+            <TextBlock x:Name="TxtAltitude" Margin="10,0,0,0" FontSize="14" VerticalAlignment="Center" Width="60"/>
+        </StackPanel>
+        
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,5">
+            <TextBlock Text="Скорость (км/ч): " Width="120" FontSize="14" VerticalAlignment="Center"/>
+            <ProgressBar x:Name="PbSpeed" Width="350" Height="25" Maximum="900"/>
+            <TextBlock x:Name="TxtSpeed" Margin="10,0,0,0" FontSize="14" VerticalAlignment="Center" Width="60"/>
+        </StackPanel>
+        
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,5">
+            <TextBlock Text="Температура (°C): " Width="120" FontSize="14" VerticalAlignment="Center"/>
+            <ProgressBar x:Name="PbTemp" Width="350" Height="25" Maximum="1200"/>
+            <TextBlock x:Name="TxtTemp" Margin="10,0,0,0" FontSize="14" VerticalAlignment="Center" Width="60"/>
+        </StackPanel>
+        
+        <GroupBox Grid.Row="4" Header="Системный лог:" Margin="0,15,0,0">
+            <TextBox x:Name="TxtLog" IsReadOnly="True" 
+                     VerticalScrollBarVisibility="Auto" 
+                     Background="#F4F4F4" FontFamily="Consolas" FontSize="12"/>
+        </GroupBox>
+    </Grid>
+</Window>
